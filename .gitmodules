@@ -1,0 +1,3 @@
+[submodule "whisperfish"]
+	path = whisperfish
+	url = https://gitlab.com/whisperfish/whisperfish.git
