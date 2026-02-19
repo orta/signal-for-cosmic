@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Signal for COSMIC
+Comment=A Signal messaging client for the COSMIC desktop
+Type=Application
+Icon=com.github.orta.SignalForCosmic
+Exec=signal-for-cosmic %F
+Terminal=false
+StartupNotify=true
+Categories=COSMIC;Network;InstantMessaging;
+Keywords=COSMIC;Signal;Messaging;Chat;
+MimeType=

@@ -1,0 +1,72 @@
+[package]
+name = "signal-for-cosmic"
+version = "0.1.0"
+edition = "2024"
+license = "MPL-2.0"
+description = "A signal app for COSMIC"
+repository = "https://github.com/orta/signal-for-cosmic"
+
+[dependencies]
+futures-channel = "0.3"
+futures-util = "0.3.31"
+i18n-embed = { version = "0.16", features = [
+    "fluent-system",
+    "desktop-requester",
+] }
+i18n-embed-fl = "0.10"
+open = "5.3.2"
+rust-embed = "8.8.0"
+tokio = { version = "1.48.0", features = ["full"] }
+
+# Signal protocol via presage (pinned to main branch, post-0.7.0, for protobuf compat)
+presage = { git = "https://github.com/whisperfish/presage", rev = "907254d" }
+presage-store-sqlite = { git = "https://github.com/whisperfish/presage", rev = "907254d" }
+
+# SQLx runtime — presage-store-sqlite uses sqlx internally but its workspace-level
+# runtime feature doesn't propagate to consumers.
+sqlx = { version = "0.8", features = ["runtime-tokio"] }
+
+# Utility
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+dirs = "6"
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+chrono = "0.4"
+qrcode = "0.14"
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[dependencies.libcosmic]
+git = "https://github.com/pop-os/libcosmic.git"
+# See https://github.com/pop-os/libcosmic/blob/master/Cargo.toml for available features.
+features = [
+    # Accessibility support
+    "a11y",
+    # About widget for the app
+    "about",
+    # Uses cosmic-settings-daemon to watch for config file changes
+    "dbus-config",
+    # Support creating additional application windows.
+    "multi-window",
+    # On app startup, focuses an existing instance if the app is already open
+    "single-instance",
+    # Uses tokio as the executor for the runtime
+    "tokio",
+    # Windowing support for X11, Windows, Mac, & Redox
+    "winit",
+    # Add Wayland support to winit
+    "wayland",
+    # GPU-accelerated rendering
+    "wgpu",
+]
+
+# Uncomment to test a locally-cloned libcosmic
+# [patch.'https://github.com/pop-os/libcosmic']
+# libcosmic = { path = "../libcosmic" }
+# cosmic-config = { path = "../libcosmic/cosmic-config" }
+# cosmic-theme = { path = "../libcosmic/cosmic-theme" }
+
+# Required patches from presage workspace (don't propagate to consumers automatically)
+[patch.crates-io]
+curve25519-dalek = { git = "https://github.com/signalapp/curve25519-dalek", tag = "signal-curve25519-4.1.3" }
